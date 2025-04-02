@@ -1,0 +1,135 @@
+<template>
+
+    <!-- Loader Container start here  -->
+    <template if:true={showLoader}>
+        <div class="loader-container" id="loader">
+            <div class="loader"></div>
+        </div>
+    </template>
+    <!-- Loader Container end here  -->
+
+    <!-- First UI Container -->
+    <div class="slot-UI-container">
+        <div class="card-container">
+            <div class="innerbox">
+                <h1 class="header"> Select Service Appointment Time </h1>
+                <div class="timezone-container">
+                    <div class="detail-container">
+                        <!-- Week Selector -->
+                        <div class="date-container">
+                            <lightning-combobox label="Select Week" value={selectedWeek} options={weekOptions}
+                                onchange={handleWeekChange}>
+                            </lightning-combobox>
+                        </div>
+
+                        <!-- Time Zone Info -->
+                        <p class="timezone-info">
+                            Time Zone: {timezone}
+                            <br />
+                            The available slots are shown in <strong>{timezone}</strong>. Please select accordingly.
+                        </p>
+
+                        <!-- Time Slots -->
+                    </div>
+                    <div class="button-selectors">
+                        <button class={listViewActive} data-view="list" onclick={toggleView}>List View</button>
+                        <button class={gridViewActive} data-view="grid" onclick={toggleView}>Grid View</button>
+                    </div>
+                </div>
+
+
+                <template if:true={showDay}>
+                    <!-- Display Slots  start Here-->
+                    <div class="grid-slot-container slots-container">
+                        <template for:each={showAvailableSlots} for:item="day" for:index="index">
+                            <div key={day.date} class="gridView-column">
+                                <template lwc:if={day.slots.length}>
+                                    <div key={day.id} class="grid-viewContainer">
+                                        <div class="date-contanier">
+                                            <h3 class="header-h3 date-selector">
+                                                <div class="date-box">
+                                                    <span class="day">{day.date.weekday}</span>
+                                                    <span class="date">{day.date.month}</span>
+                                                    <span class="month">{day.date.day}</span>
+                                                </div>
+                                            </h3>
+                                        </div>
+                                        <div class="grid-viewSlot">
+                                            <template for:each={day.slots} for:item="slot">
+                                                    <div key={slot.id} class="slot slot-list" data-id={slot.id}
+                                                    data-timerange={slot.timeRange} data-value={slot.value}
+                                                    onclick={handleSlotClick} >
+                                                    {slot.timeRange}
+                                                    <span class="tooltip">{slot.details}</span>
+                                                    </div>
+                                            </template>
+                                             <template if:true={day.isShowMoreButtonVisble}>
+                                                <div data-index={index} onclick={showMoreSlot} data-type="Loadmore">
+                                                    <template if:true={day.showMoreButton}>
+                                                        <a class="loadMore"> Load more </a>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                            <template if:true={day.isShowMoreButtonVisble}>
+                                                <div data-index={index} onclick={showMoreSlot} data-type="collapse">
+                                                    <template if:false={day.showMoreButton}>
+                                                        <a class="loadMore"> Collapse </a>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template lwc:else>
+                                    <div class="no-slot timezone-info">
+                                        <p> There is no available slots present for selected date. <br> </p>
+                                        <span> Please select another date. </span>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                    <!-- Display Slots  start Here-->
+                </template>
+
+                <template if:false={showDay}>
+                    <div class="slots-container">
+                        <template for:each={showAvailableSlots} for:item="day" for:index="index">
+                            <div key={day.date} class="day-column">
+                                <h3 class="header-h3 date-selector">
+                                    <div class="date-box">
+                                        <span class="day">{day.date.weekday}</span>
+                                        <span class="date">{day.date.month}</span>
+                                        <span class="month">{day.date.day}</span>
+                                    </div>
+                                </h3>
+                                <template for:each={day.slots} for:item="slot">
+                                    <div key={slot.id} class="slot slot-list" data-id={slot.id}
+                                        data-timerange={slot.timeRange} data-value={slot.value}
+                                        onclick={handleSlotClick} >
+                                        {slot.timeRange}
+                                    </div>
+                                </template>
+                                <template if:true={day.isShowMoreButtonVisble}>
+                                    <div data-index={index} onclick={showMoreSlot} data-type="Loadmore">
+                                        <template if:true={day.showMoreButton}>
+                                            <a class="loadMore"> Load more </a>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template if:true={day.isShowMoreButtonVisble}>
+                                    <div data-index={index} onclick={showMoreSlot} data-type="collapse">
+                                        <template if:false={day.showMoreButton}>
+                                            <a class="loadMore"> Collapse </a>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>
+

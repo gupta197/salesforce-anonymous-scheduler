@@ -1,0 +1,307 @@
+.slot-UI-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.card-container {
+    width: 100%;
+    max-width: 1000px;
+    background: white;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.toggle-buttons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.toggle-buttons button {
+    background: #0070d2;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.toggle-buttons button.active {
+    background: #0050a0;
+}
+
+.slots-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-direction: row;
+    gap: 16px;
+    margin-top: 2rem;
+}
+
+.day-column {
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 6px;
+    min-width: 120px;
+    text-align: center;
+}
+
+.slot {
+    border: 1px solid green;
+    color: green;
+    padding: 5px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.slot:hover {
+    background: green;
+    color: white;
+}
+
+.slot-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.slot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.tooltip {
+    visibility: hidden;
+    position: absolute;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.slot:hover .tooltip {
+    visibility: visible;
+}
+
+.loadMore {
+    color: blue;
+    cursor: pointer;
+}
+.grid-slot-container{
+    flex-direction: column !important;
+}
+.grid-slot-container .slot-list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+}
+
+.grid-slot-container .gridView-column {
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 6px;
+    min-width: 120px;
+    text-align: center;
+    display: flex;
+    align-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-direction: row;
+}
+.grid-viewContainer{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.grid-viewSlot{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: fit-content;
+    align-content: center;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/******************************************** Navigation BUtton UI Start Here **************************************************************************************************************** */
+.date-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    padding: 10px;
+}
+
+.nav-button {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    color: #999;
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    color: #333;
+}
+
+.date-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    width: 50px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.selected, .active-slot, .listview.selected, .gridview.selected {
+    background: green;
+    color: white;
+}
+
+.date-box .day {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #777;
+}
+
+.selected .day {
+    color: white;
+}
+
+.date-box .date {
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+}
+
+.selected .date {
+    color: white;
+}
+
+.date-box .month {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #777;
+}
+
+.selected .month {
+    color: white;
+}
+/******************************************** Navigation BUtton UI End Here **************************************************************************************************************** */
+
+/******************************************* Filter Section UI Start Here  *************************************************************************************************/
+.timezone-container{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    justify-content: center;
+}
+.listview, .gridview{
+    border: 1px solid green;
+    color: green;
+    padding: 5px;
+    background: #fff;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+.gridView-column{
+    background: #f9f9f9;
+    padding: 10px;
+    border-radius: 6px;
+    min-width: 120px;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.no-slot{
+
+}
+
+/******************************************* Filter Section UI End Here  *************************************************************************************************/
+
+/******************************************* Loader Css start here *******************************************************************************************  */
+ .loader-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        /* Spinning Loader */
+        .loader {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Keyframes for Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Hide Loader */
+        .hidden {
+            display: none;
+        }
+/******************************************* Loader Css start here *******************************************************************************************  */
+
+/******************************************* Mobile responsive UI Start here  ********************************************************************************  */
+@media screen and (max-width: 768px){
+    /* .slots-container {
+         flex-direction: column;
+        flex-wrap: wrap;
+    } */
+    .timezone-container {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .button-selectors{
+        margin-top: 2rem;
+    }
+}
+
+/******************************************* Mobile responsive UI End Here    ********************************************************************************  */

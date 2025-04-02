@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+	<apiVersion>62.0</apiVersion>
+	<isExposed>true</isExposed>
+	<targets>
+		<target>lightning__AppPage</target>
+		<target>lightning__HomePage</target>
+		<target>lightning__RecordPage</target>
+		<target>lightning__RecordAction</target>
+		<target>lightning__UrlAddressable</target>
+		<target>lightning__FlowScreen</target>
+		<target>lightningCommunity__Default</target>
+		<target>lightningCommunity__Page</target>
+		<target>lightningCommunity__Page_Layout</target>
+		<target>lightningCommunity__Theme_Layout</target>
+	</targets>
+	<targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property type="String" name="category" label="Product Category"  default="Patient Service" />
+            <property type="String" name="resouceId" label=" resouceId Output Field" />
+            <property type="String" name="workTypeId" label=" workTypeId Output Field" />
+            <property type="String" name="serviceTerrorityId" label="serviceTerrorityId Output Field" />
+            <property type="String" name="workTypeGroupId" label="workTypeGroupId Output Field" />
+            <property type="String" name="selectedSlots" label="selectedSlots Output Field" />
+            <property type="DateTime" name="selectedSlotsStartTime" label="selectedSlotsStartTime Output Field" />
+            <property type="DateTime" name="selectedSlotsEndTime" label="selectedSlotsEndTime Output Field" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
