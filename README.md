@@ -1,18 +1,55 @@
-# Salesforce DX Project: Next Steps
+# 📅 Salesforce Anonymous Scheduler
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+> A complete solution for anonymous appointment booking using 
+> Salesforce Scheduler — includes setup guide, automation 
+> scripts & demo flow.
 
-## How Do You Plan to Deploy Your Changes?
+## 🌟 What This Solves
+Standard Salesforce Scheduler requires authenticated users.
+This solution enables **anonymous end users** to book 
+appointments without needing a Salesforce login.
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+## ✨ Features
+- ✅ Anonymous booking for external users
+- ✅ Automated Scheduler configuration script
+- ✅ Demo flow: `Scheduler` for testing
+- ✅ Aligns users, locations & services seamlessly
+- ✅ Step-by-step setup documentation
 
-## Configure Your Salesforce DX Project
+## 🏗️ Architecture
+Anonymous User → LWC Booking Form 
+→ Salesforce Experience Cloud
+→ Scheduler Flow
+→ Salesforce Scheduler (Users + Locations + Services)
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+## 🚀 Setup Guide
 
-## Read All About It
+### Step 1 — Enable Salesforce Scheduler
+- Go to **Setup → Salesforce Scheduler Settings**
+- Enable Scheduler & configure Service Territories
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+### Step 2 — Deploy the Flow
+- Deploy `Scheduler` flow from `/force-app/flows`
+- Activate the flow in Flow Builder
+
+### Step 3 — Run Automation Script
+```bash
+# Deploy to your org
+sf project deploy start --source-dir force-app
+```
+
+### Step 4 — Configure Anonymous Access
+- Set up Experience Cloud site
+- Assign guest user profile permissions
+
+## 📸 Screenshots
+<!-- Add screenshots here -->
+
+## 🛠️ Tech Stack
+![Salesforce](https://img.shields.io/badge/Salesforce-%2300A1E0.svg?style=for-the-badge&logo=salesforce&logoColor=white)
+![Apex](https://img.shields.io/badge/Apex-00A1E0?style=for-the-badge&logo=salesforce&logoColor=white)
+![LWC](https://img.shields.io/badge/LWC-%2300A1E0.svg?style=for-the-badge&logo=salesforce&logoColor=white)
+
+## 📫 Author
+Built by [Vikas Gupta](https://www.linkedin.com/in/vikas-appsec)  
+Senior Software Engineer | Salesforce & CRM Automation
